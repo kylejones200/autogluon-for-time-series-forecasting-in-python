@@ -80,23 +80,22 @@ def main():
     performance = predictor.evaluate(train_data)
     logger.info(performance)
     # item_id   timestamp      sales
-    # 0       A 2022-01-31  350.1234
-    # 1       A 2022-02-28  360.5678
-    # 2       A 2022-03-31  370.9876
-    # 3       B 2022-01-31  310.4321
-    # 4       B 2022-02-28  320.8765
+    # 0       A 2022-01-31  1014.90
+    # 1       A 2022-02-28  1110.85
+    # 2       A 2022-03-31  1222.64
     # Plot forecasted vs actual values
     predictor.plot(train_data)
     # Evaluate model performance
     performance = predictor.evaluate(df)
     logger.info(performance)
-    predictor.save("timeseries_model")
+    predictor.save()
     """
     Load the Model
     Load the saved model to make predictions on new data.
     """
-    predictor = TimeSeriesPredictor.load("timeseries_model")
-    predictor.predict(new_data)
+    predictor = TimeSeriesPredictor.load(predictor.path)
+    new_forecasts = predictor.predict(train_data)
+    logger.info(new_forecasts.head())
 
 
 if __name__ == "__main__":
